@@ -97,7 +97,7 @@ export default async function PaginaLeads({ searchParams }: PageProps<"/leads">)
         ) : null}
         <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-6">
           <label className="mr-2 inline-flex items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" name="atencion" value="1" defaultChecked={Boolean(filtros.atencion)} className="size-4 accent-emerald-700" />
+            <input type="checkbox" name="atencion" value="1" defaultChecked={Boolean(filtros.atencion)} className="size-4 accent-marca-700" />
             Sólo los que requieren atención
           </label>
           <button type="submit" className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900">
@@ -128,7 +128,7 @@ export default async function PaginaLeads({ searchParams }: PageProps<"/leads">)
               {leads.map((l) => (
                 <tr key={l.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3">
-                    <Link href={`/leads/${l.id}`} className="font-medium text-slate-900 hover:text-emerald-800 hover:underline">
+                    <Link href={`/leads/${l.id}`} className="font-medium text-slate-900 hover:text-marca-800 hover:underline">
                       {l.nombre ?? "Sin nombre"}
                     </Link>
                     <p className="text-slate-500">{l.telefono ? formatearTelefono(l.telefono) : l.email}</p>
@@ -197,11 +197,11 @@ function Paginacion({ filtros, paginas }: { filtros: Filtros; paginas: number })
   };
   return (
     <nav className="flex items-center justify-between text-sm" aria-label="Paginación">
-      {filtros.pagina > 1 ? <Link href={href(filtros.pagina - 1)} className="text-emerald-700 hover:underline">← Anteriores</Link> : <span />}
+      {filtros.pagina > 1 ? <Link href={href(filtros.pagina - 1)} className="text-marca-700 hover:underline">← Anteriores</Link> : <span />}
       <span className="text-slate-500">
         Página {filtros.pagina} de {paginas}
       </span>
-      {filtros.pagina < paginas ? <Link href={href(filtros.pagina + 1)} className="text-emerald-700 hover:underline">Siguientes →</Link> : <span />}
+      {filtros.pagina < paginas ? <Link href={href(filtros.pagina + 1)} className="text-marca-700 hover:underline">Siguientes →</Link> : <span />}
     </nav>
   );
 }

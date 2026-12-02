@@ -69,7 +69,7 @@ export function Conversacion(props: {
             <li key={m.id} className={`flex ${nuestro ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm ${
-                  nuestro ? (m.autor === "asesor" ? "bg-sky-100" : "bg-emerald-100") : "bg-white"
+                  nuestro ? (m.autor === "asesor" ? "bg-sky-100" : "bg-marca-100") : "bg-white"
                 } ${m.estado === "fallido" ? "ring-1 ring-red-300" : ""}`}
               >
                 {quien ? <p className="mb-0.5 text-xs font-medium text-slate-500">{quien}{m.tipo === "plantilla" ? " · plantilla" : ""}</p> : null}

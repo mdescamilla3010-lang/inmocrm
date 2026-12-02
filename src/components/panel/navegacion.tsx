@@ -16,7 +16,7 @@ export function Navegacion({ items }: { items: Pick<ItemNavegacion, "href" | "et
             href={item.href}
             aria-current={activo ? "page" : undefined}
             className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium ${
-              activo ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              activo ? "bg-marca-50 text-marca-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             }`}
           >
             {item.etiqueta}

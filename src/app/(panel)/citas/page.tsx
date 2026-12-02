@@ -112,7 +112,7 @@ export default async function PaginaCitas({ searchParams }: PageProps<"/citas">)
                 <div className="min-w-0 flex-1 text-sm">
                   {c.lead ? (
                     <p className="flex flex-wrap items-center gap-2">
-                      <Link href={`/leads/${c.lead.id}`} className="font-medium text-slate-900 hover:text-emerald-800 hover:underline">
+                      <Link href={`/leads/${c.lead.id}`} className="font-medium text-slate-900 hover:text-marca-800 hover:underline">
                         {c.lead.nombre ?? "Sin nombre"}
                       </Link>
                       <InsigniaScore score={c.lead.score} />

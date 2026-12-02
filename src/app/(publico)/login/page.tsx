@@ -24,7 +24,7 @@ export default async function PaginaLogin({ searchParams }: PageProps<"/login">)
         <Link href="/recuperar" className="text-slate-600 hover:underline">
           Olvidé mi contraseña
         </Link>
-        <Link href="/registro" className="font-medium text-emerald-700 hover:underline">
+        <Link href="/registro" className="font-medium text-marca-700 hover:underline">
           Registrar mi inmobiliaria
         </Link>
       </div>

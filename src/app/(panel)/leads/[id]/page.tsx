@@ -98,21 +98,21 @@ export default async function PaginaLead({ params }: PageProps<"/leads/[id]">) {
             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
               <Dato etiqueta="Teléfono">
                 {lead.telefono ? (
-                  <a href={`https://wa.me/${telefonoWa}`} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">
+                  <a href={`https://wa.me/${telefonoWa}`} target="_blank" rel="noreferrer" className="text-marca-700 hover:underline">
                     {formatearTelefono(lead.telefono)} (WhatsApp)
                   </a>
                 ) : (
                   "—"
                 )}
               </Dato>
-              <Dato etiqueta="Correo">{lead.email ? <a href={`mailto:${lead.email}`} className="text-emerald-700 hover:underline">{lead.email}</a> : "—"}</Dato>
+              <Dato etiqueta="Correo">{lead.email ? <a href={`mailto:${lead.email}`} className="text-marca-700 hover:underline">{lead.email}</a> : "—"}</Dato>
               <Dato etiqueta="Propiedad de interés">
                 {lead.propiedad ? (
-                  <Link href={`/propiedades/${lead.propiedad.id}`} className="text-emerald-700 hover:underline">
+                  <Link href={`/propiedades/${lead.propiedad.id}`} className="text-marca-700 hover:underline">
                     {lead.propiedad.titulo} · {formatearPesos(lead.propiedad.precio, lead.propiedad.moneda)}
                   </Link>
                 ) : urlAnuncio ? (
-                  <a href={urlAnuncio} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">
+                  <a href={urlAnuncio} target="_blank" rel="noreferrer" className="text-marca-700 hover:underline">
                     Ver anuncio en el portal
                   </a>
                 ) : (

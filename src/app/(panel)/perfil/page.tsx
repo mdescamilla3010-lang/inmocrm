@@ -50,7 +50,7 @@ export default async function PaginaPerfil({ searchParams }: PageProps<"/perfil"
           calendario. Capta sólo ve si estás ocupado (no el detalle de tus eventos) y administra las visitas que agenda.
         </p>
         {calendario?.activa ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-marca-200 bg-marca-50 px-4 py-3 text-sm">
             <span>
               Conectado como <span className="font-medium">{calendario.identificador_externo}</span>
             </span>
@@ -66,7 +66,7 @@ export default async function PaginaPerfil({ searchParams }: PageProps<"/perfil"
             {/* Enlace normal (no <Link>): la ruta redirige a Google. */}
             <a
               href="/api/integraciones/google/iniciar"
-              className="inline-flex items-center rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+              className="inline-flex items-center rounded-lg bg-marca-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-marca-800"
             >
               Conectar Google Calendar
             </a>

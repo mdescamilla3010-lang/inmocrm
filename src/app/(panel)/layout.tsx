@@ -1,4 +1,5 @@
 import { BotonEnviar } from "@/components/ui/boton-enviar";
+import { LogoCapta } from "@/components/marca/logo-capta";
 import { Navegacion } from "@/components/panel/navegacion";
 import { cerrarSesion } from "@/app/acciones-sesion";
 import { ETIQUETA_ROL, navegacionPara } from "@/lib/auth/permisos";
@@ -12,8 +13,8 @@ export default async function LayoutPanel({ children }: LayoutProps<"/">) {
     <div className="min-h-screen md:flex">
       <aside className="border-b border-slate-200 bg-white md:flex md:w-60 md:shrink-0 md:flex-col md:border-r md:border-b-0">
         <div className="px-4 pt-4 md:px-5 md:pt-6">
-          <p className="text-lg font-bold tracking-tight text-emerald-800">Capta</p>
-          <p className="truncate text-sm text-slate-600" title={usuario.inmobiliaria.nombre}>
+          <LogoCapta className="text-xl" />
+          <p className="mt-2 truncate text-sm text-slate-600" title={usuario.inmobiliaria.nombre}>
             {usuario.inmobiliaria.nombre}
           </p>
         </div>

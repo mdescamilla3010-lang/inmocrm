@@ -78,7 +78,7 @@ export function GestorFotos({ inmobiliariaId, propiedadId, fotos, registrar, bor
               {/* eslint-disable-next-line @next/next/no-img-element -- URLs de Storage, sin optimizador configurado */}
               <img src={f.url} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
               {f.esPortada ? (
-                <span className="absolute left-2 top-2 rounded bg-emerald-700 px-2 py-0.5 text-xs font-medium text-white">Portada</span>
+                <span className="absolute left-2 top-2 rounded bg-marca-700 px-2 py-0.5 text-xs font-medium text-white">Portada</span>
               ) : null}
               <div className="flex gap-1 p-2 text-xs">
                 {!f.esPortada ? (

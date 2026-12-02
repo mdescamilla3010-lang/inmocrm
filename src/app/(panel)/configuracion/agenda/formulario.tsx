@@ -27,7 +27,7 @@ export function FormularioAgenda({ inicial }: { inicial: Record<string, string> 
           {DIAS.map(({ clave, nombre }) => (
             <div key={clave} className="flex flex-wrap items-center gap-3 px-3 py-2">
               <label className="inline-flex w-32 items-center gap-2 text-sm font-medium">
-                <input type="checkbox" name={`abierto_${clave}`} defaultChecked={v[`abierto_${clave}`] === "on"} className="size-4 accent-emerald-700" />
+                <input type="checkbox" name={`abierto_${clave}`} defaultChecked={v[`abierto_${clave}`] === "on"} className="size-4 accent-marca-700" />
                 {nombre}
               </label>
               <input type="time" name={`desde_${clave}`} defaultValue={v[`desde_${clave}`] ?? "09:00"} aria-label={`${nombre} desde`} className={entrada} />

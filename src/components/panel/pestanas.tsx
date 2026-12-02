@@ -15,7 +15,7 @@ export function PestanasConfiguracion({ pestanas }: { pestanas: { href: string; 
             href={p.href}
             aria-current={activa ? "page" : undefined}
             className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${
-              activa ? "border-emerald-700 text-emerald-800" : "border-transparent text-slate-600 hover:text-slate-900"
+              activa ? "border-marca-700 text-marca-800" : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >
             {p.etiqueta}

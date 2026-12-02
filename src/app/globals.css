@@ -1,9 +1,32 @@
 @import "tailwindcss";
+@import "@fontsource-variable/outfit";
+
+/*
+ * Identidad de Capta. Azul principal #1A6FFF (marca-600), tinta #060F1E, oro
+ * de acento. Para texto y botones con letra blanca se usa marca-700: el 600
+ * sobre blanco no llega al contraste 4.5:1 en texto chico.
+ */
+@theme {
+  --font-marca: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-marca-50: #eef4ff;
+  --color-marca-100: #dce8ff;
+  --color-marca-200: #bcd3ff;
+  --color-marca-300: #8fb5ff;
+  --color-marca-400: #5a90ff;
+  --color-marca-500: #3a7cff;
+  --color-marca-600: #1a6fff;
+  --color-marca-700: #1257d9;
+  --color-marca-800: #0f47b0;
+  --color-marca-900: #0d3a8c;
+
+  --color-tinta: #060f1e;
+  --color-oro: #c9963b;
+}
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
 }
 
 /* Tokens de visualización (docs: guía de dataviz). Una sola serie → azul slot 1. */

@@ -28,7 +28,7 @@ export function FormularioInvitacion() {
             id="rol"
             name="rol"
             defaultValue={v.rol ?? "asesor"}
-            className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
+            className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-marca-600 focus:ring-2 focus:ring-marca-600/20"
           >
             <option value="asesor">Asesor</option>
             <option value="dueno">Dueño / director</option>

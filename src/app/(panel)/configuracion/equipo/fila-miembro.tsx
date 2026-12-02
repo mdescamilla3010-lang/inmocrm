@@ -41,10 +41,10 @@ export function FilaMiembro({ miembro, esYo }: { miembro: Miembro; esYo: boolean
         </select>
       </td>
       <td className="px-4 py-3">
-        <input form={idForm} type="checkbox" name="activo" defaultChecked={miembro.activo} aria-label={`${miembro.nombre} activo`} className="size-4 accent-emerald-700" />
+        <input form={idForm} type="checkbox" name="activo" defaultChecked={miembro.activo} aria-label={`${miembro.nombre} activo`} className="size-4 accent-marca-700" />
       </td>
       <td className="px-4 py-3">
-        <input form={idForm} type="checkbox" name="recibeLeads" defaultChecked={miembro.recibeLeads} aria-label={`${miembro.nombre} recibe leads`} className="size-4 accent-emerald-700" />
+        <input form={idForm} type="checkbox" name="recibeLeads" defaultChecked={miembro.recibeLeads} aria-label={`${miembro.nombre} recibe leads`} className="size-4 accent-marca-700" />
       </td>
       <td className="px-4 py-3 text-right">
         <form id={idForm} action={accion} className="inline-flex flex-col items-end gap-1">
@@ -53,7 +53,7 @@ export function FilaMiembro({ miembro, esYo }: { miembro: Miembro; esYo: boolean
             Guardar
           </BotonEnviar>
           {estado.error ? <span role="alert" className="text-xs text-red-600">{estado.error}</span> : null}
-          {estado.ok ? <span role="status" className="text-xs text-emerald-700">{estado.ok}</span> : null}
+          {estado.ok ? <span role="status" className="text-xs text-marca-700">{estado.ok}</span> : null}
         </form>
       </td>
     </tr>

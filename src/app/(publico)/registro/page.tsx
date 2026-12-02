@@ -14,7 +14,7 @@ export default function PaginaRegistro() {
       </div>
       <p className="mt-6 text-center text-sm text-slate-600">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/login" className="font-medium text-emerald-700 hover:underline">
+        <Link href="/login" className="font-medium text-marca-700 hover:underline">
           Inicia sesión
         </Link>
       </p>

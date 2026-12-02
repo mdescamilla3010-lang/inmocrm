@@ -40,13 +40,13 @@ export function FormularioAgente({ inicial }: { inicial: Inicial }) {
       <fieldset className="space-y-2">
         <legend className="mb-1 text-sm font-semibold text-slate-900">Seguimiento automático por WhatsApp</legend>
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="recordatoriosActivos" defaultChecked={v.recordatoriosActivos === "on"} className="mt-0.5 size-4 accent-emerald-700" />
+          <input type="checkbox" name="recordatoriosActivos" defaultChecked={v.recordatoriosActivos === "on"} className="mt-0.5 size-4 accent-marca-700" />
           <span>
             <span className="font-medium">Recordatorios de visita</span> 24 h y 2 h antes.
           </span>
         </label>
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="reactivacionActiva" defaultChecked={v.reactivacionActiva === "on"} className="mt-0.5 size-4 accent-emerald-700" />
+          <input type="checkbox" name="reactivacionActiva" defaultChecked={v.reactivacionActiva === "on"} className="mt-0.5 size-4 accent-marca-700" />
           <span>
             <span className="font-medium">Reactivar leads fríos</span> a los 3, 7 y 15 días sin respuesta (sólo fríos o que nunca contestaron, sin visita
             agendada y que no atienda un asesor).
