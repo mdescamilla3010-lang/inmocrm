@@ -408,6 +408,13 @@ function crearEjecutor(ctx: Contexto): EjecutorHerramienta {
             .limit(3),
         ]);
         if (!propiedad) return { contenido: "Esa propiedad no existe en el catálogo.", esError: true };
+        // Pedir fotos es interés en esa propiedad: nace (o se mantiene) su tarjeta en el tablero.
+        const { error: errorInteres } = await ctx.admin.rpc("registrar_interes_propiedad", {
+          p_inmobiliaria_id: ctx.inmobiliariaId,
+          p_lead_id: ctx.lead.id,
+          p_propiedad_id: propiedad_id,
+        });
+        if (errorInteres) console.error("[agente] no se pudo registrar el interés", errorInteres);
         if (!fotos?.length) return { contenido: "Esa propiedad no tiene fotos cargadas." };
         const base = envPublico().NEXT_PUBLIC_SUPABASE_URL;
         let enviadas = 0;

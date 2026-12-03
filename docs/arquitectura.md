@@ -210,3 +210,11 @@ futuras se pueden revisar al llegar a esa fase.
 - **Colores** como tokens de Tailwind en `src/app/globals.css`: `marca-50…900` (azul, principal `#1A6FFF` = `marca-600`), `tinta` (`#060F1E`) y `oro` (acento). Texto y botones con letra blanca usan `marca-700`: el `600` sobre blanco no llega a 4.5:1 en texto chico.
 - **Tipografía**: Outfit (variable, servida desde el paquete `@fontsource-variable/outfit`, sin depender de Google Fonts en el build).
 - **Logo**: `LogoCapta` (wordmark Outfit 700, tracking 0.18em, pin sobre la última A; variantes principal, oscura y oro) e `IconoCapta`; favicon en `src/app/icon.svg`.
+
+### Decisiones técnicas de la fase 7 · Oportunidades (base del tablero)
+
+- **Una oportunidad = lead + propiedad** (`oportunidades`, única por `(inmobiliaria_id, lead_id, propiedad_id)`), con su propia etapa: nuevo, en conversación, calificado, cita agendada, visita realizada, ganado, perdido. Un prospecto que pregunta por tres propiedades tiene tres tarjetas.
+- **Nacen solas**: al llegar por el anuncio de una propiedad (`leads.propiedad_interes_id`), cuando el agente le manda fotos de una propiedad (`registrar_interes_propiedad`, sólo servicio) o al agendar una cita con propiedad. También se pueden crear a mano.
+- **Avanzan solas, nunca retroceden**: el estado del lead empuja a todas sus tarjetas hasta "calificado"; de ahí en adelante manda la cita de cada propiedad (agendada → realizada). Ganado y perdido no se tocan, salvo que perder o descartar el lead pierde sus tarjetas abiertas. Única excepción al no retroceder: cancelar la última cita activa regresa "cita agendada" a "calificado".
+- **Las reglas viven en la base** (triggers con `app.asegurar_oportunidad`), una sola fuente de verdad para el agente, el panel y los webhooks; `src/lib/oportunidades/etapas.ts` sólo tiene orden, etiquetas y validación del movimiento manual (perder pide motivo).
+- **RLS igual que leads**: el dueño ve todas; el asesor, las de sus leads; sólo el dueño borra.
