@@ -605,6 +605,68 @@ export type Database = {
           },
         ];
       };
+      oportunidades: {
+        Row: {
+          actualizado_en: string;
+          creado_en: string;
+          etapa: Database["public"]["Enums"]["etapa_oportunidad"];
+          etapa_cambiada_en: string;
+          id: string;
+          inmobiliaria_id: string;
+          lead_id: string;
+          motivo_perdida: string | null;
+          origen: string;
+          propiedad_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          creado_en?: string;
+          etapa?: Database["public"]["Enums"]["etapa_oportunidad"];
+          etapa_cambiada_en?: string;
+          id?: string;
+          inmobiliaria_id: string;
+          lead_id: string;
+          motivo_perdida?: string | null;
+          origen: string;
+          propiedad_id: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          creado_en?: string;
+          etapa?: Database["public"]["Enums"]["etapa_oportunidad"];
+          etapa_cambiada_en?: string;
+          id?: string;
+          inmobiliaria_id?: string;
+          lead_id?: string;
+          motivo_perdida?: string | null;
+          origen?: string;
+          propiedad_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "oportunidades_inmobiliaria_id_fkey";
+            columns: ["inmobiliaria_id"];
+            isOneToOne: false;
+            referencedRelation: "inmobiliarias";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "oportunidades_inmobiliaria_id_lead_id_fkey";
+            columns: ["inmobiliaria_id", "lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+          {
+            foreignKeyName: "oportunidades_inmobiliaria_id_propiedad_id_fkey";
+            columns: ["inmobiliaria_id", "propiedad_id"];
+            isOneToOne: false;
+            referencedRelation: "propiedades";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+        ];
+      };
       propiedad_fotos: {
         Row: {
           creado_en: string;
@@ -964,6 +1026,14 @@ export type Database = {
         Args: { p_conversacion_id: string; p_segundos: number };
         Returns: boolean;
       };
+      registrar_interes_propiedad: {
+        Args: {
+          p_inmobiliaria_id: string;
+          p_lead_id: string;
+          p_propiedad_id: string;
+        };
+        Returns: undefined;
+      };
       reporte_dueno: {
         Args: { p_desde: string; p_hasta: string };
         Returns: Json;
@@ -999,6 +1069,14 @@ export type Database = {
       estado_seguimiento:
         "pendiente" | "procesando" | "enviado" | "cancelado" | "fallido";
       estrategia_asignacion: "round_robin" | "zona";
+      etapa_oportunidad:
+        | "nuevo"
+        | "en_conversacion"
+        | "calificado"
+        | "cita_agendada"
+        | "visita_realizada"
+        | "ganado"
+        | "perdido";
       forma_pago:
         "contado" | "credito_bancario" | "infonavit" | "fovissste" | "otro";
       fuente_lead:
@@ -1206,6 +1284,15 @@ export const Constants = {
         "fallido",
       ],
       estrategia_asignacion: ["round_robin", "zona"],
+      etapa_oportunidad: [
+        "nuevo",
+        "en_conversacion",
+        "calificado",
+        "cita_agendada",
+        "visita_realizada",
+        "ganado",
+        "perdido",
+      ],
       forma_pago: [
         "contado",
         "credito_bancario",
