@@ -76,7 +76,7 @@ export function FormularioPropiedad(props: {
             ] as const
           ).map(([campo, etiqueta]) => (
             <label key={campo} className="inline-flex items-center gap-2">
-              <input type="checkbox" name={campo} defaultChecked={marcada(campo)} className="size-4 accent-emerald-700" />
+              <input type="checkbox" name={campo} defaultChecked={marcada(campo)} className="size-4 accent-marca-700" />
               {etiqueta}
             </label>
           ))}

@@ -11,7 +11,7 @@ type Props = {
 };
 
 const VARIANTES = {
-  primario: "bg-emerald-700 text-white hover:bg-emerald-800",
+  primario: "bg-marca-700 text-white hover:bg-marca-800",
   secundario: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
 };
 

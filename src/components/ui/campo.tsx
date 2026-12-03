@@ -19,7 +19,7 @@ export function Campo({ etiqueta, name, error, ayuda, className, ...props }: Pro
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={error || ayuda ? idAyuda : undefined}
-        className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 aria-[invalid=true]:border-red-500"
+        className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-marca-600 focus:ring-2 focus:ring-marca-600/20 aria-[invalid=true]:border-red-500"
         {...props}
       />
       {error ? (

@@ -94,7 +94,7 @@ export default async function PaginaPropiedades({ searchParams }: PageProps<"/pr
             ].filter(Boolean);
             return (
               <li key={p.id}>
-                <Link href={`/propiedades/${p.id}`} className="block overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-sm">
+                <Link href={`/propiedades/${p.id}`} className="block overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-marca-300 hover:shadow-sm">
                   <div className="aspect-[4/3] bg-slate-100">
                     {portada ? (
                       // eslint-disable-next-line @next/next/no-img-element -- URLs de Storage

@@ -204,3 +204,9 @@ futuras se pueden revisar al llegar a esa fase.
 
 - El producto se llama **Capta**. Cambian todos los textos visibles: interfaz, títulos de página, correos de Supabase, mensajes de error y la descripción del evento en Google Calendar.
 - Los **identificadores técnicos conservan `inmocrm`** para no romper lo que ya está en producción: secretos de Vault (`inmocrm_app_url`, `inmocrm_cron_secret`), trabajo de pg_cron (`inmocrm-seguimientos`), propiedad privada de los eventos de Google (`inmocrm_cita_id`, con la que se encuentran eventos ya creados), `project_id` de Supabase, nombre del paquete y del repositorio.
+
+### Identidad visual de Capta (fase 7.0)
+
+- **Colores** como tokens de Tailwind en `src/app/globals.css`: `marca-50…900` (azul, principal `#1A6FFF` = `marca-600`), `tinta` (`#060F1E`) y `oro` (acento). Texto y botones con letra blanca usan `marca-700`: el `600` sobre blanco no llega a 4.5:1 en texto chico.
+- **Tipografía**: Outfit (variable, servida desde el paquete `@fontsource-variable/outfit`, sin depender de Google Fonts en el build).
+- **Logo**: `LogoCapta` (wordmark Outfit 700, tracking 0.18em, pin sobre la última A; variantes principal, oscura y oro) e `IconoCapta`; favicon en `src/app/icon.svg`.

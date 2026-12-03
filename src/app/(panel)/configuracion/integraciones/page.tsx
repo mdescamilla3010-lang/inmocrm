@@ -43,7 +43,7 @@ export default async function PaginaIntegraciones() {
     <section className="space-y-6">
       <Tarjeta titulo="WhatsApp Business" descripcion="El número con el que el agente de IA atiende a tus prospectos.">
         {whatsapp ? (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-marca-200 bg-marca-50 px-4 py-3 text-sm">
             <span>
               Conectado: <span className="font-medium">{cfgWa.numero ?? whatsapp.identificador_externo}</span>
               {cfgWa.plantilla_bienvenida ? ` · bienvenida "${cfgWa.plantilla_bienvenida}"` : " · sin plantilla de bienvenida"}
@@ -91,7 +91,7 @@ export default async function PaginaIntegraciones() {
           </div>
         </dl>
         <details className="mt-4">
-          <summary className="cursor-pointer text-sm font-medium text-emerald-700">Ver código HTML de ejemplo</summary>
+          <summary className="cursor-pointer text-sm font-medium text-marca-700">Ver código HTML de ejemplo</summary>
           <div className="mt-2">
             <Copiable texto={codigoFormularioLanding(endpointLanding, inmo?.clave_landing ?? "")} multilinea />
           </div>
@@ -158,7 +158,7 @@ export default async function PaginaIntegraciones() {
                   </div>
                   {payload?.asunto ? <p className="mt-1 text-slate-700">{payload.asunto}</p> : null}
                   {c.detalle ? <p className="mt-1 text-slate-600">{c.detalle}</p> : null}
-                  {c.lead_id ? <Link href={`/leads/${c.lead_id}`} className="mt-1 inline-block text-emerald-700 hover:underline">Ver lead</Link> : null}
+                  {c.lead_id ? <Link href={`/leads/${c.lead_id}`} className="mt-1 inline-block text-marca-700 hover:underline">Ver lead</Link> : null}
                   {c.canal === "correo" && payload?.texto ? (
                     <details className="mt-1">
                       <summary className="cursor-pointer text-xs text-slate-500">Ver correo</summary>

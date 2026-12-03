@@ -28,8 +28,8 @@ export function FormEstrategia({ accion, actual }: { accion: Accion; actual: "ro
     <form action={enviar} className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         {opciones.map((o) => (
-          <label key={o.valor} className="flex cursor-pointer gap-3 rounded-lg border border-slate-200 p-4 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
-            <input type="radio" name="estrategia" value={o.valor} defaultChecked={actual === o.valor} className="mt-1 accent-emerald-700" />
+          <label key={o.valor} className="flex cursor-pointer gap-3 rounded-lg border border-slate-200 p-4 has-[:checked]:border-marca-600 has-[:checked]:bg-marca-50">
+            <input type="radio" name="estrategia" value={o.valor} defaultChecked={actual === o.valor} className="mt-1 accent-marca-700" />
             <span>
               <span className="block text-sm font-semibold">{o.titulo}</span>
               <span className="block text-sm text-slate-600">{o.detalle}</span>
@@ -39,7 +39,7 @@ export function FormEstrategia({ accion, actual }: { accion: Accion; actual: "ro
       </div>
       <div className="flex items-center gap-3">
         <BotonEnviar textoEnviando="Guardando…">Guardar estrategia</BotonEnviar>
-        {estado.ok ? <span className="text-sm text-emerald-700">{estado.ok}</span> : null}
+        {estado.ok ? <span className="text-sm text-marca-700">{estado.ok}</span> : null}
         {estado.error ? <span className="text-sm text-red-600">{estado.error}</span> : null}
       </div>
     </form>
@@ -54,7 +54,7 @@ function CasillasAsesores({ asesores, marcados }: { asesores: Asesor[]; marcados
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         {asesores.map((a) => (
           <label key={a.id} className="inline-flex items-center gap-2 text-sm">
-            <input type="checkbox" name="asesores" value={a.id} defaultChecked={marcados.includes(a.id)} className="size-4 accent-emerald-700" />
+            <input type="checkbox" name="asesores" value={a.id} defaultChecked={marcados.includes(a.id)} className="size-4 accent-marca-700" />
             {a.nombre}
             {!a.recibeLeads ? <span className="text-xs text-slate-400">(no recibe leads)</span> : null}
           </label>
@@ -97,7 +97,7 @@ export function FormZona(props: {
             Borrar
           </button>
         ) : null}
-        {estado.ok ? <span className="text-sm text-emerald-700">{estado.ok}</span> : null}
+        {estado.ok ? <span className="text-sm text-marca-700">{estado.ok}</span> : null}
       </div>
     </form>
   );
