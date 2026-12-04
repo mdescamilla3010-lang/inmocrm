@@ -32,7 +32,8 @@ export async function crearInmobiliaria(_: EstadoFormulario, fd: FormData): Prom
     }
     return { error: "No pudimos crear la inmobiliaria. Intenta de nuevo.", valores };
   }
-  redirect("/leads");
+  // Recién creada: el asistente de configuración lleva paso a paso.
+  redirect("/primeros-pasos");
 }
 
 export async function guardarNuevaContrasena(_: EstadoFormulario, fd: FormData): Promise<EstadoFormulario> {

@@ -1,13 +1,18 @@
 import { BotonEnviar } from "@/components/ui/boton-enviar";
 import { LogoCapta } from "@/components/marca/logo-capta";
+import { AvisoPrimerosPasos } from "@/components/panel/aviso-primeros-pasos";
 import { Navegacion } from "@/components/panel/navegacion";
 import { cerrarSesion } from "@/app/acciones-sesion";
 import { ETIQUETA_ROL, navegacionPara } from "@/lib/auth/permisos";
 import { requerirUsuario } from "@/lib/auth/sesion";
+import { cargarPrimerosPasos } from "@/lib/primeros-pasos/cargar";
+import { crearClienteServidor } from "@/lib/supabase/server";
 
 export default async function LayoutPanel({ children }: LayoutProps<"/">) {
   const usuario = await requerirUsuario();
   const items = navegacionPara(usuario.rol).map(({ href, etiqueta }) => ({ href, etiqueta }));
+  // Sólo el dueño configura; a los asesores no se les muestra el asistente.
+  const pasos = usuario.rol === "dueno" ? await cargarPrimerosPasos(await crearClienteServidor(), usuario.inmobiliariaId) : null;
 
   return (
     <div className="min-h-screen md:flex">
@@ -31,7 +36,12 @@ export default async function LayoutPanel({ children }: LayoutProps<"/">) {
           </form>
         </div>
       </aside>
-      <main className="flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
+      <main className="flex-1 px-4 py-6 md:px-8 md:py-8">
+        {pasos && !pasos.completo && pasos.siguiente ? (
+          <AvisoPrimerosPasos hechos={pasos.hechos} total={pasos.total} siguiente={pasos.siguiente.titulo} />
+        ) : null}
+        {children}
+      </main>
     </div>
   );
 }
