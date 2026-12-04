@@ -28,6 +28,7 @@ import { crearClienteModelo } from "./modelo";
 import { construirPromptSistema, describirHorario } from "./prompt";
 import { recomendarPropiedades, type PropiedadCatalogo } from "./recomendador";
 import { leerFicha, rasgosPropiedad } from "@/lib/catalogo/ficha";
+import { armarBaseConocimiento, type TipoConocimiento } from "@/lib/conocimiento/base";
 
 type Admin = SupabaseClient<Database>;
 type Lead = Database["public"]["Tables"]["leads"]["Row"];
@@ -69,7 +70,7 @@ async function turno(admin: Admin, inmobiliariaId: string, conversacionId: strin
     .single();
   if (!conversacion?.ia_activa || !dentroDeVentana(conversacion.ultimo_entrante_en)) return "omitido";
 
-  const [{ data: lead }, { data: inmo }, { data: zonas }, { data: equipo }, { data: filas }, canal] = await Promise.all([
+  const [{ data: lead }, { data: inmo }, { data: zonas }, { data: equipo }, { data: filas }, canal, { data: conocimientos }] = await Promise.all([
     admin.from("leads").select("*").eq("inmobiliaria_id", inmobiliariaId).eq("id", conversacion.lead_id).single(),
     admin.from("inmobiliarias").select("nombre, agente_nombre, agente_instrucciones, zona_horaria, horario_visitas").eq("id", inmobiliariaId).single(),
     admin.from("zonas").select("id, nombre, alias").eq("inmobiliaria_id", inmobiliariaId).order("nombre"),
@@ -82,6 +83,12 @@ async function turno(admin: Admin, inmobiliariaId: string, conversacionId: strin
       .order("creado_en", { ascending: false })
       .limit(40),
     cargarCanal(admin, { inmobiliariaId }),
+    admin
+      .from("conocimientos")
+      .select("tipo, titulo, contenido")
+      .eq("inmobiliaria_id", inmobiliariaId)
+      .eq("activo", true)
+      .eq("estado", "lista"),
   ]);
   if (!lead || !inmo || !canal || lead.opt_out || !lead.telefono) return "omitido";
 
@@ -123,6 +130,9 @@ async function turno(admin: Admin, inmobiliariaId: string, conversacionId: strin
       instrucciones: inmo.agente_instrucciones,
       zonas: (zonas ?? []).map((z) => z.nombre),
       horarioVisitas: describirHorario(inmo.horario_visitas),
+      baseConocimiento: armarBaseConocimiento(
+        (conocimientos ?? []).map((c) => ({ tipo: c.tipo as TipoConocimiento, titulo: c.titulo, contenido: c.contenido })),
+      ).texto,
     }),
     herramientas: HERRAMIENTAS,
     mensajes: historial,

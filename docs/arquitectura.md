@@ -225,3 +225,10 @@ futuras se pueden revisar al llegar a esa fase.
 - **Cuándo se genera**: en segundo plano (`after()`) al subir fotos, o con el botón "Generar / Volver a generar". Una vez por propiedad, no por conversación. `reclamar_ficha_ia` evita dos generaciones simultáneas y no pisa una ficha que el equipo ya revisó (salvo que lo pida).
 - **Revisión humana**: el equipo corrige la ficha en la página de la propiedad; al guardarla queda `ficha_ia_revisada = true` y ya no se regenera sola.
 - **Uso en el agente**: `buscar_propiedades` acepta `caracteristicas` ("jardín", "alberca"), que suman puntos sin excluir (comparación sin acentos contra etiquetas, espacios, exteriores, acabados y amenidades); nueva herramienta `detalle_propiedad` para contestar preguntas puntuales, con la regla de afirmar sólo lo que diga la ficha. Pedir detalle o fotos registra el interés (nace la oportunidad).
+
+### Decisiones técnicas de la fase 7 · Base de conocimientos
+
+- **Tabla `conocimientos`** por inmobiliaria: preguntas frecuentes, políticas y documentos (PDF). Todo el equipo la consulta; sólo el dueño la edita (es configuración). Los PDF van a un bucket **privado** `conocimiento/<inmobiliaria_id>/…`.
+- **PDF → texto una sola vez**: Claude lee el PDF (bloque `document`) en segundo plano y guarda una transcripción ordenada de lo útil (precios, condiciones, reglas). El dueño la revisa y edita; lo que quede es lo que sabe el agente.
+- **Cómo la usa el agente**: va completa en el prompt de sistema (queda en la caché; sólo cambia cuando el dueño edita), en orden estable y con tope de 40,000 caracteres. Si no cabe todo, la pantalla avisa cuántas entradas quedaron fuera. Regla: si algo no está ni aquí ni en el catálogo, no lo inventa; ofrece confirmarlo con el asesor o escala con `pregunta_especializada`.
+- **Por qué en el prompt y no con búsqueda**: para bases chicas (lo normal en una inmobiliaria) es más confiable que el modelo vea todo que depender de que una búsqueda encuentre el fragmento correcto. Si una inmobiliaria la rebasa, el siguiente paso es una herramienta de búsqueda.

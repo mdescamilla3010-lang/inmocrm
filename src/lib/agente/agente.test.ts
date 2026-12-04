@@ -22,6 +22,15 @@ describe("construirPromptSistema", () => {
     expect(p).toContain("# Indicaciones de Casas del Bajío\nHáblales de usted.");
   });
 
+  it("incluye la base de conocimientos sólo cuando hay, con la regla de no inventar", () => {
+    const sin = construirPromptSistema(datos);
+    expect(sin).not.toContain("# Base de conocimientos");
+    const con = construirPromptSistema({ ...datos, baseConocimiento: "## Políticas\n\n### Apartado\n$20,000" });
+    expect(con).toContain("# Base de conocimientos de Casas del Bajío");
+    expect(con).toContain("### Apartado\n$20,000");
+    expect(con).toContain("no la inventes");
+  });
+
   it("es estable (cacheable): mismos datos → mismo texto, sin fechas", () => {
     expect(construirPromptSistema(datos)).toBe(construirPromptSistema({ ...datos }));
     expect(construirPromptSistema(datos)).not.toMatch(/20\d\d/);
