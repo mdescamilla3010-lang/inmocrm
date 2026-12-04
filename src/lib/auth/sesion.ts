@@ -10,6 +10,8 @@ export type UsuarioActual = {
   rol: Rol;
   nombre: string;
   email: string;
+  /** Cuenta de soporte de Capta dentro de esta inmobiliaria (acceso autorizado). */
+  esSoporte: boolean;
   inmobiliaria: { nombre: string; slug: string; zonaHoraria: string };
 };
 
@@ -32,7 +34,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
 
   const { data: fila } = await supabase
     .from("usuarios")
-    .select("id, inmobiliaria_id, rol, nombre, email, activo, inmobiliarias(nombre, slug, zona_horaria)")
+    .select("id, inmobiliaria_id, rol, nombre, email, activo, es_soporte, inmobiliarias(nombre, slug, zona_horaria)")
     .eq("id", authId)
     .maybeSingle();
 
@@ -50,6 +52,7 @@ export const obtenerSesion = cache(async (): Promise<Sesion | null> => {
       rol: fila.rol,
       nombre: fila.nombre,
       email: fila.email,
+      esSoporte: fila.es_soporte,
       inmobiliaria: {
         nombre: fila.inmobiliarias.nombre,
         slug: fila.inmobiliarias.slug,

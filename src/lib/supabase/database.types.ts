@@ -9,6 +9,62 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      accesos_soporte: {
+        Row: {
+          creado_en: string;
+          expira_en: string;
+          id: string;
+          inmobiliaria_id: string;
+          motivo: string | null;
+          otorgado_por: string | null;
+          revocado_en: string | null;
+          revocado_por: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          creado_en?: string;
+          expira_en: string;
+          id?: string;
+          inmobiliaria_id: string;
+          motivo?: string | null;
+          otorgado_por?: string | null;
+          revocado_en?: string | null;
+          revocado_por?: string | null;
+        };
+        Update: {
+          creado_en?: string;
+          expira_en?: string;
+          id?: string;
+          inmobiliaria_id?: string;
+          motivo?: string | null;
+          otorgado_por?: string | null;
+          revocado_en?: string | null;
+          revocado_por?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "accesos_soporte_inmobiliaria_id_fkey";
+            columns: ["inmobiliaria_id"];
+            isOneToOne: false;
+            referencedRelation: "inmobiliarias";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "accesos_soporte_inmobiliaria_id_otorgado_por_fkey";
+            columns: ["inmobiliaria_id", "otorgado_por"];
+            isOneToOne: false;
+            referencedRelation: "usuarios";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+          {
+            foreignKeyName: "accesos_soporte_inmobiliaria_id_revocado_por_fkey";
+            columns: ["inmobiliaria_id", "revocado_por"];
+            isOneToOne: false;
+            referencedRelation: "usuarios";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+        ];
+      };
       asesor_zonas: {
         Row: {
           asesor_id: string;
@@ -295,6 +351,65 @@ export type Database = {
             referencedColumns: ["inmobiliaria_id", "id"];
           },
         ];
+      };
+      entradas_soporte: {
+        Row: {
+          acceso_id: string;
+          creado_en: string;
+          id: string;
+          inmobiliaria_id: string;
+          persona: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          acceso_id: string;
+          creado_en?: string;
+          id?: string;
+          inmobiliaria_id: string;
+          persona: string;
+        };
+        Update: {
+          acceso_id?: string;
+          creado_en?: string;
+          id?: string;
+          inmobiliaria_id?: string;
+          persona?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "entradas_soporte_inmobiliaria_id_acceso_id_fkey";
+            columns: ["inmobiliaria_id", "acceso_id"];
+            isOneToOne: false;
+            referencedRelation: "accesos_soporte";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+          {
+            foreignKeyName: "entradas_soporte_inmobiliaria_id_fkey";
+            columns: ["inmobiliaria_id"];
+            isOneToOne: false;
+            referencedRelation: "inmobiliarias";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      equipo_soporte: {
+        Row: {
+          auth_id: string;
+          creado_en: string;
+          nombre: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth_id: string;
+          creado_en?: string;
+          nombre: string;
+        };
+        Update: {
+          auth_id?: string;
+          creado_en?: string;
+          nombre?: string;
+        };
+        Relationships: [];
       };
       eventos_lead: {
         Row: {
@@ -978,6 +1093,7 @@ export type Database = {
           actualizado_en: string;
           creado_en: string;
           email: string;
+          es_soporte: boolean;
           google_calendar_id: string | null;
           id: string;
           inmobiliaria_id: string;
@@ -993,6 +1109,7 @@ export type Database = {
           actualizado_en?: string;
           creado_en?: string;
           email: string;
+          es_soporte?: boolean;
           google_calendar_id?: string | null;
           id: string;
           inmobiliaria_id: string;
@@ -1007,6 +1124,7 @@ export type Database = {
           actualizado_en?: string;
           creado_en?: string;
           email?: string;
+          es_soporte?: boolean;
           google_calendar_id?: string | null;
           id?: string;
           inmobiliaria_id?: string;
