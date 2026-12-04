@@ -2,17 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FormularioPropiedad } from "@/components/propiedades/formulario-propiedad";
+import { PanelFichaIA } from "@/components/propiedades/ficha-ia";
 import { GestorFotos } from "@/components/propiedades/gestor-fotos";
 import { Aviso } from "@/components/ui/aviso";
 import { BotonEnviar } from "@/components/ui/boton-enviar";
 import { requerirUsuario } from "@/lib/auth/sesion";
+import { leerFicha } from "@/lib/catalogo/ficha";
 import { envPublico } from "@/lib/env";
 import { urlPublicaFoto } from "@/lib/propiedades/fotos";
 import { crearClienteServidor } from "@/lib/supabase/server";
-import { actualizarPropiedad, borrarFoto, borrarPropiedad, marcarPortada, registrarFotos } from "../acciones";
+import {
+  actualizarPropiedad,
+  borrarFoto,
+  borrarPropiedad,
+  guardarFichaIA,
+  marcarPortada,
+  regenerarFichaIA,
+  registrarFotos,
+} from "../acciones";
 import { opcionesFormulario } from "../datos";
 
 export const metadata: Metadata = { title: "Propiedad" };
+// La ficha IA se genera en segundo plano tras subir fotos (after()).
+export const maxDuration = 120;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const texto = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
@@ -52,6 +64,19 @@ export default async function PaginaPropiedad({ params, searchParams }: PageProp
           registrar={registrarFotos.bind(null, p.id)}
           borrar={borrarFoto.bind(null, p.id)}
           portada={marcarPortada.bind(null, p.id)}
+        />
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <h2 className="mb-2 text-base font-semibold">Ficha IA</h2>
+        <PanelFichaIA
+          ficha={leerFicha(p.ficha_ia)}
+          estado={p.ficha_ia_estado}
+          revisada={p.ficha_ia_revisada}
+          generadaEn={p.ficha_ia_generada_en}
+          tieneFotos={(fotos?.length ?? 0) > 0 || Boolean(p.descripcion?.trim())}
+          guardar={guardarFichaIA.bind(null, p.id)}
+          regenerar={regenerarFichaIA.bind(null, p.id)}
         />
       </div>
 

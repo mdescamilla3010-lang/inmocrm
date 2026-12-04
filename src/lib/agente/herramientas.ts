@@ -48,7 +48,7 @@ export const HERRAMIENTAS: Anthropic.Beta.BetaTool[] = [
   ),
   herramienta(
     "buscar_propiedades",
-    "Busca en el catálogo de la inmobiliaria propiedades disponibles que coincidan. Usa null en los criterios que no conozcas. Devuelve hasta 3 opciones con su id, precio y por qué le sirven.",
+    "Busca en el catálogo de la inmobiliaria propiedades disponibles que coincidan. Usa null en los criterios que no conozcas. Devuelve hasta 3 opciones con su id, precio, resumen y por qué le sirven.",
     {
       operacion: enumAnulable(E.operacion_propiedad),
       tipo_propiedad: enumAnulable(E.tipo_propiedad),
@@ -57,6 +57,11 @@ export const HERRAMIENTAS: Anthropic.Beta.BetaTool[] = [
       presupuesto_max: anulable("number"),
       recamaras_min: anulable("integer"),
       forma_pago: enumAnulable(E.forma_pago),
+      caracteristicas: {
+        type: ["array", "null"],
+        items: { type: "string" },
+        description: "Lo que pidió de la propiedad en palabras cortas: \"jardín\", \"alberca\", \"roof garden\", \"cocina integral\"",
+      },
     },
   ),
   herramienta("enviar_fotos_propiedad", "Envía al prospecto por WhatsApp hasta 3 fotos de una propiedad del catálogo.", {
@@ -102,6 +107,11 @@ export const HERRAMIENTAS: Anthropic.Beta.BetaTool[] = [
     },
   ),
   herramienta("registrar_baja", "Registra que el prospecto pidió no ser contactado más.", {}),
+  herramienta(
+    "detalle_propiedad",
+    "Devuelve la ficha completa de una propiedad del catálogo (descripción, espacios, acabados, exteriores, amenidades y lo que no está confirmado). Úsala antes de contestar preguntas específicas de una propiedad.",
+    { propiedad_id: { type: "string", description: "id devuelto por buscar_propiedades" } },
+  ),
 ];
 
 const numeroPositivo = z.number().positive().nullable();
@@ -128,8 +138,10 @@ export const ESQUEMAS = {
     presupuesto_max: numeroPositivo,
     recamaras_min: z.number().int().min(0).max(20).nullable(),
     forma_pago: z.enum(E.forma_pago).nullable(),
+    caracteristicas: z.array(z.string().trim().min(1).max(60)).max(10).nullable(),
   }),
   enviar_fotos_propiedad: z.object({ propiedad_id: z.uuid() }),
+  detalle_propiedad: z.object({ propiedad_id: z.uuid() }),
   ofrecer_horarios: z.object({
     fecha: z
       .string()

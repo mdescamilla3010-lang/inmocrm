@@ -725,6 +725,10 @@ export type Database = {
           entidad_federativa: string | null;
           estacionamientos: number | null;
           estado: Database["public"]["Enums"]["estado_propiedad"];
+          ficha_ia: Json | null;
+          ficha_ia_estado: string;
+          ficha_ia_generada_en: string | null;
+          ficha_ia_revisada: boolean;
           id: string;
           inmobiliaria_id: string;
           latitud: number | null;
@@ -759,6 +763,10 @@ export type Database = {
           entidad_federativa?: string | null;
           estacionamientos?: number | null;
           estado?: Database["public"]["Enums"]["estado_propiedad"];
+          ficha_ia?: Json | null;
+          ficha_ia_estado?: string;
+          ficha_ia_generada_en?: string | null;
+          ficha_ia_revisada?: boolean;
           id?: string;
           inmobiliaria_id: string;
           latitud?: number | null;
@@ -792,6 +800,10 @@ export type Database = {
           entidad_federativa?: string | null;
           estacionamientos?: number | null;
           estado?: Database["public"]["Enums"]["estado_propiedad"];
+          ficha_ia?: Json | null;
+          ficha_ia_estado?: string;
+          ficha_ia_generada_en?: string | null;
+          ficha_ia_revisada?: boolean;
           id?: string;
           inmobiliaria_id?: string;
           latitud?: number | null;
@@ -998,6 +1010,14 @@ export type Database = {
       liberar_turno_agente: {
         Args: { p_conversacion_id: string };
         Returns: undefined;
+      };
+      reclamar_ficha_ia: {
+        Args: {
+          p_forzar: boolean;
+          p_inmobiliaria_id: string;
+          p_propiedad_id: string;
+        };
+        Returns: boolean;
       };
       reclamar_seguimientos: {
         Args: { p_limite: number };

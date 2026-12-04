@@ -27,6 +27,7 @@ import { ESQUEMAS, esHerramienta, HERRAMIENTAS } from "./herramientas";
 import { crearClienteModelo } from "./modelo";
 import { construirPromptSistema, describirHorario } from "./prompt";
 import { recomendarPropiedades, type PropiedadCatalogo } from "./recomendador";
+import { leerFicha, rasgosPropiedad } from "@/lib/catalogo/ficha";
 
 type Admin = SupabaseClient<Database>;
 type Lead = Database["public"]["Tables"]["leads"]["Row"];
@@ -218,7 +219,7 @@ async function cargarCatalogo(ctx: Contexto): Promise<PropiedadCatalogo[]> {
   const { data } = await ctx.admin
     .from("propiedades")
     .select(
-      "id, titulo, clave, tipo, operacion, estado, precio, moneda, zona_id, colonia, recamaras, banos, m2_construccion, acepta_credito_bancario, acepta_infonavit, acepta_fovissste, zona:zonas(nombre), fotos:propiedad_fotos(id)",
+      "id, titulo, clave, tipo, operacion, estado, precio, moneda, zona_id, colonia, recamaras, banos, m2_construccion, acepta_credito_bancario, acepta_infonavit, acepta_fovissste, amenidades, ficha_ia, zona:zonas(nombre), fotos:propiedad_fotos(id)",
     )
     .eq("inmobiliaria_id", ctx.inmobiliariaId)
     .eq("estado", "disponible")
@@ -242,6 +243,8 @@ async function cargarCatalogo(ctx: Contexto): Promise<PropiedadCatalogo[]> {
     aceptaInfonavit: p.acepta_infonavit,
     aceptaFovissste: p.acepta_fovissste,
     fotos: p.fotos.length,
+    rasgos: rasgosPropiedad(leerFicha(p.ficha_ia), p.amenidades ?? []),
+    resumen: leerFicha(p.ficha_ia)?.resumen ?? null,
   }));
 }
 
@@ -373,6 +376,7 @@ function crearEjecutor(ctx: Contexto): EjecutorHerramienta {
           presupuestoMax: d.presupuesto_max,
           recamarasMin: d.recamaras_min,
           formaPago: d.forma_pago,
+          caracteristicas: d.caracteristicas,
         });
         return {
           contenido: JSON.stringify({
@@ -380,6 +384,7 @@ function crearEjecutor(ctx: Contexto): EjecutorHerramienta {
             propiedades: recomendaciones.map(({ propiedad: p, razones }) => ({
               id: p.id,
               titulo: p.titulo,
+              resumen: p.resumen ?? null,
               precio: `${formatearPesos(p.precio, p.moneda)}${p.operacion === "renta" ? " al mes" : ""}`,
               tipo: ETIQUETA_TIPO_PROPIEDAD[p.tipo],
               zona: p.zonaNombre ?? p.colonia,
@@ -429,6 +434,46 @@ function crearEjecutor(ctx: Contexto): EjecutorHerramienta {
           });
         }
         return { contenido: `Se enviaron ${enviadas} de ${fotos.length} fotos de ${propiedad.titulo}.` };
+      }
+
+      case "detalle_propiedad": {
+        const { propiedad_id } = ESQUEMAS.detalle_propiedad.parse(entrada);
+        const { data: p } = await ctx.admin
+          .from("propiedades")
+          .select("id, titulo, descripcion, amenidades, recamaras, banos, estacionamientos, m2_construccion, m2_terreno, colonia, ficha_ia")
+          .eq("inmobiliaria_id", ctx.inmobiliariaId)
+          .eq("id", propiedad_id)
+          .maybeSingle();
+        if (!p) return { contenido: "Esa propiedad no existe en el catálogo.", esError: true };
+        // Preguntar por una propiedad también es interés: su tarjeta entra al tablero.
+        const { error: errorInteres } = await ctx.admin.rpc("registrar_interes_propiedad", {
+          p_inmobiliaria_id: ctx.inmobiliariaId,
+          p_lead_id: ctx.lead.id,
+          p_propiedad_id: propiedad_id,
+        });
+        if (errorInteres) console.error("[agente] no se pudo registrar el interés", errorInteres);
+        const ficha = leerFicha(p.ficha_ia);
+        return {
+          contenido: JSON.stringify({
+            titulo: p.titulo,
+            colonia: p.colonia,
+            recamaras: p.recamaras,
+            banos: p.banos,
+            estacionamientos: p.estacionamientos,
+            m2_construccion: p.m2_construccion,
+            m2_terreno: p.m2_terreno,
+            amenidades: p.amenidades,
+            descripcion: p.descripcion,
+            ficha: ficha && {
+              resumen: ficha.resumen,
+              espacios: ficha.espacios,
+              acabados: ficha.acabados,
+              exteriores: ficha.exteriores,
+              estado: ficha.estado,
+              no_confirmado: ficha.no_confirmado,
+            },
+          }),
+        };
       }
 
       case "ofrecer_horarios": {
