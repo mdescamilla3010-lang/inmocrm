@@ -175,6 +175,67 @@ export type Database = {
           },
         ];
       };
+      conocimientos: {
+        Row: {
+          activo: boolean;
+          actualizado_en: string;
+          archivo_nombre: string | null;
+          archivo_ruta: string | null;
+          contenido: string;
+          creado_en: string;
+          creado_por: string | null;
+          estado: string;
+          id: string;
+          inmobiliaria_id: string;
+          tipo: string;
+          titulo: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activo?: boolean;
+          actualizado_en?: string;
+          archivo_nombre?: string | null;
+          archivo_ruta?: string | null;
+          contenido?: string;
+          creado_en?: string;
+          creado_por?: string | null;
+          estado?: string;
+          id?: string;
+          inmobiliaria_id: string;
+          tipo: string;
+          titulo: string;
+        };
+        Update: {
+          activo?: boolean;
+          actualizado_en?: string;
+          archivo_nombre?: string | null;
+          archivo_ruta?: string | null;
+          contenido?: string;
+          creado_en?: string;
+          creado_por?: string | null;
+          estado?: string;
+          id?: string;
+          inmobiliaria_id?: string;
+          tipo?: string;
+          titulo?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "conocimientos_inmobiliaria_id_creado_por_fkey";
+            columns: ["inmobiliaria_id", "creado_por"];
+            isOneToOne: false;
+            referencedRelation: "usuarios";
+            referencedColumns: ["inmobiliaria_id", "id"];
+          },
+          {
+            foreignKeyName: "conocimientos_inmobiliaria_id_fkey";
+            columns: ["inmobiliaria_id"];
+            isOneToOne: false;
+            referencedRelation: "inmobiliarias";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       conversaciones: {
         Row: {
           actualizado_en: string;
