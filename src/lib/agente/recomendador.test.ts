@@ -75,3 +75,26 @@ describe("recomendarPropiedades", () => {
     expect(recomendarPropiedades(catalogo, { operacion: "venta", presupuestoMax: 500_000 })).toEqual([]);
   });
 });
+
+describe("recomendarPropiedades · características pedidas", () => {
+  const base = {
+    clave: null, tipo: "casa" as const, operacion: "venta" as const, estado: "disponible" as const, moneda: "MXN",
+    zonaId: null, zonaNombre: null, colonia: null, recamaras: 3, banos: 2, m2Construccion: 150,
+    aceptaCreditoBancario: true, aceptaInfonavit: false, aceptaFovissste: false, fotos: 0,
+  };
+  const catalogo = [
+    { ...base, id: "a", titulo: "Sin jardín", precio: 3_000_000, rasgos: ["terraza"] },
+    { ...base, id: "b", titulo: "Con jardín", precio: 3_100_000, rasgos: ["jardin amplio", "alberca"] },
+  ];
+
+  it("sube las que tienen lo pedido y lo dice en las razones", () => {
+    const r = recomendarPropiedades(catalogo, { caracteristicas: ["jardín"] });
+    expect(r[0].propiedad.id).toBe("b");
+    expect(r[0].razones).toContain("con jardín");
+  });
+
+  it("no excluye a las que no lo tienen (sirven como alternativa)", () => {
+    expect(recomendarPropiedades(catalogo, { caracteristicas: ["elevador"] })).toHaveLength(2);
+  });
+});
+

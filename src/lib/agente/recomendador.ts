@@ -1,3 +1,4 @@
+import { caracteristicasQueCumple } from "@/lib/catalogo/ficha";
 import type { Database } from "@/lib/supabase/database.types";
 
 type E = Database["public"]["Enums"];
@@ -21,6 +22,10 @@ export type PropiedadCatalogo = {
   aceptaInfonavit: boolean;
   aceptaFovissste: boolean;
   fotos: number;
+  /** Rasgos buscables (ficha IA + amenidades), normalizados. */
+  rasgos?: string[];
+  /** Resumen de la ficha IA, si existe. */
+  resumen?: string | null;
 };
 
 export type CriteriosBusqueda = {
@@ -31,6 +36,8 @@ export type CriteriosBusqueda = {
   presupuestoMax?: number | null;
   recamarasMin?: number | null;
   formaPago?: E["forma_pago"] | null;
+  /** Lo que pidió ("jardín", "alberca"): suma puntos, no excluye. */
+  caracteristicas?: readonly string[] | null;
 };
 
 export type Recomendacion = { propiedad: PropiedadCatalogo; puntaje: number; razones: string[] };
@@ -100,6 +107,13 @@ export function recomendarPropiedades(
       }
       if (c.formaPago === "infonavit" || c.formaPago === "fovissste") {
         razones.push(`acepta ${c.formaPago === "infonavit" ? "Infonavit" : "Fovissste"}`);
+      }
+      if (c.caracteristicas?.length) {
+        const cumple = caracteristicasQueCumple(p.rasgos ?? [], c.caracteristicas);
+        if (cumple.length) {
+          puntaje += 1.5 * cumple.length;
+          razones.push(`con ${cumple.join(", ")}`);
+        }
       }
       if (p.fotos > 0) puntaje += 0.5;
 

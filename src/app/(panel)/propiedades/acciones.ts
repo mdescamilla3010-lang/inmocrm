@@ -2,11 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { erroresPorCampo, objetoDeFormulario } from "@/lib/auth/esquemas";
 import { requerirDueno, requerirUsuario } from "@/lib/auth/sesion";
 import type { EstadoFormulario } from "@/lib/formularios";
 import { esquemaPropiedad } from "@/lib/propiedades/esquemas";
 import { BUCKET_FOTOS, esRutaDeLaPropiedad, MAX_FOTOS_POR_PROPIEDAD } from "@/lib/propiedades/fotos";
+import { FichaIA, normalizarFicha } from "@/lib/catalogo/ficha";
+import { generarFichaPropiedad, reclamarFicha } from "@/lib/catalogo/generar-ficha";
+import { crearClienteAdmin } from "@/lib/supabase/admin";
+import type { Json } from "@/lib/supabase/database.types";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
 // Cliente con sesión en todo: RLS y la política de Storage limitan a la
@@ -92,6 +97,9 @@ export async function registrarFotos(propiedadId: string, rutas: string[]): Prom
     })),
   );
   if (error) return { error: "No se pudieron registrar las fotos." };
+  // Fotos nuevas → la ficha IA se (re)genera en segundo plano, salvo que el
+  // dueño ya la haya revisado.
+  after(() => generarFichaPropiedad(crearClienteAdmin(), usuario.inmobiliariaId, propiedadId));
   revalidatePath(`/propiedades/${propiedadId}`);
   revalidatePath("/propiedades");
   return {};
@@ -131,4 +139,50 @@ export async function marcarPortada(propiedadId: string, fotoId: string) {
   await supabase.from("propiedad_fotos").update({ es_portada: true }).eq("id", fotoId).eq("propiedad_id", propiedadId);
   revalidatePath(`/propiedades/${propiedadId}`);
   revalidatePath("/propiedades");
+}
+
+/** Pide a Claude una ficha nueva (aunque ya esté revisada). */
+export async function regenerarFichaIA(propiedadId: string) {
+  const usuario = await requerirUsuario();
+  const supabase = await crearClienteServidor();
+  // RLS: confirma que la propiedad es de su inmobiliaria antes de usar el cliente de servicio.
+  const { data: propiedad } = await supabase.from("propiedades").select("id").eq("id", propiedadId).maybeSingle();
+  if (!propiedad) return;
+  const admin = crearClienteAdmin();
+  if (!(await reclamarFicha(admin, usuario.inmobiliariaId, propiedadId, true))) return;
+  after(() => generarFichaPropiedad(admin, usuario.inmobiliariaId, propiedadId, { forzar: true, reclamada: true }));
+  revalidatePath(`/propiedades/${propiedadId}`);
+}
+
+const lineas = (v: FormDataEntryValue | null) =>
+  String(v ?? "")
+    .split("\n")
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+/** Guarda la ficha corregida a mano; desde ahí ya no se regenera sola. */
+export async function guardarFichaIA(propiedadId: string, _: EstadoFormulario, fd: FormData): Promise<EstadoFormulario> {
+  await requerirUsuario();
+  const valores = objetoDeFormulario(fd);
+  const r = FichaIA.safeParse({
+    resumen: String(fd.get("resumen") ?? ""),
+    estado: String(fd.get("estado") ?? ""),
+    espacios: lineas(fd.get("espacios")),
+    acabados: lineas(fd.get("acabados")),
+    exteriores: lineas(fd.get("exteriores")),
+    etiquetas: String(fd.get("etiquetas") ?? "").split(","),
+    no_confirmado: lineas(fd.get("no_confirmado")),
+  });
+  if (!r.success || !r.data.resumen.trim()) {
+    return { errores: { resumen: "Escribe un resumen." }, valores };
+  }
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("propiedades")
+    .update({ ficha_ia: normalizarFicha(r.data) as Json, ficha_ia_revisada: true, ficha_ia_estado: "lista" })
+    .eq("id", propiedadId)
+    .select("id");
+  if (error || !data?.length) return { error: "No se pudo guardar la ficha.", valores };
+  revalidatePath(`/propiedades/${propiedadId}`);
+  return { ok: "Ficha guardada. El agente ya usa esta versión." };
 }

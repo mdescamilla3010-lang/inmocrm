@@ -218,3 +218,10 @@ futuras se pueden revisar al llegar a esa fase.
 - **Avanzan solas, nunca retroceden**: el estado del lead empuja a todas sus tarjetas hasta "calificado"; de ahí en adelante manda la cita de cada propiedad (agendada → realizada). Ganado y perdido no se tocan, salvo que perder o descartar el lead pierde sus tarjetas abiertas. Única excepción al no retroceder: cancelar la última cita activa regresa "cita agendada" a "calificado".
 - **Las reglas viven en la base** (triggers con `app.asegurar_oportunidad`), una sola fuente de verdad para el agente, el panel y los webhooks; `src/lib/oportunidades/etapas.ts` sólo tiene orden, etiquetas y validación del movimiento manual (perder pide motivo).
 - **RLS igual que leads**: el dueño ve todas; el asesor, las de sus leads; sólo el dueño borra.
+
+### Decisiones técnicas de la fase 7 · Catálogo inteligente (ficha IA)
+
+- **Ficha IA por propiedad** (`propiedades.ficha_ia`, jsonb validado con Zod): resumen, espacios, acabados, exteriores, estado, etiquetas para buscar y lo que *no* se puede confirmar con fotos. La escribe Claude viendo hasta 8 fotos (portada primero) y los datos capturados, con salida estructurada (`betaZodOutputFormat`) y `fallbacks: "default"`.
+- **Cuándo se genera**: en segundo plano (`after()`) al subir fotos, o con el botón "Generar / Volver a generar". Una vez por propiedad, no por conversación. `reclamar_ficha_ia` evita dos generaciones simultáneas y no pisa una ficha que el equipo ya revisó (salvo que lo pida).
+- **Revisión humana**: el equipo corrige la ficha en la página de la propiedad; al guardarla queda `ficha_ia_revisada = true` y ya no se regenera sola.
+- **Uso en el agente**: `buscar_propiedades` acepta `caracteristicas` ("jardín", "alberca"), que suman puntos sin excluir (comparación sin acentos contra etiquetas, espacios, exteriores, acabados y amenidades); nueva herramienta `detalle_propiedad` para contestar preguntas puntuales, con la regla de afirmar sólo lo que diga la ficha. Pedir detalle o fotos registra el interés (nace la oportunidad).

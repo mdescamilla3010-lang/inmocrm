@@ -31,8 +31,8 @@ const p = (x: Partial<PropiedadCatalogo> & Pick<PropiedadCatalogo, "id" | "titul
   recamaras: 3, banos: 2, m2Construccion: 150, aceptaCreditoBancario: true, aceptaInfonavit: false, aceptaFovissste: false, fotos: 3, ...x,
 });
 const catalogo = [
-  p({ id: "11111111-1111-4111-8111-111111111111", titulo: "Casa en Juriquilla con jardín", precio: 4_850_000, zonaId: "jur", zonaNombre: "Juriquilla", banos: 2.5, m2Construccion: 210 }),
-  p({ id: "22222222-2222-4222-8222-222222222222", titulo: "Departamento en Zibatá", tipo: "departamento", precio: 2_650_000, zonaId: "zib", zonaNombre: "Zibatá", recamaras: 2, aceptaInfonavit: true, m2Construccion: 95 }),
+  p({ id: "11111111-1111-4111-8111-111111111111", titulo: "Casa en Juriquilla con jardín", precio: 4_850_000, zonaId: "jur", zonaNombre: "Juriquilla", banos: 2.5, m2Construccion: 210, rasgos: ["jardin", "cocina integral con isla", "terraza"], resumen: "Casa de dos niveles con jardín amplio y cocina integral con isla." }),
+  p({ id: "22222222-2222-4222-8222-222222222222", titulo: "Departamento en Zibatá", tipo: "departamento", precio: 2_650_000, zonaId: "zib", zonaNombre: "Zibatá", recamaras: 2, aceptaInfonavit: true, m2Construccion: 95, rasgos: ["alberca", "gimnasio", "balcon"], resumen: "Departamento con balcón en condominio con alberca y gimnasio." }),
   p({ id: "33333333-3333-4333-8333-333333333333", titulo: "Casa Infonavit en El Refugio", precio: 1_890_000, zonaId: "ref", zonaNombre: "Centro Sur", recamaras: 2, banos: 1.5, aceptaInfonavit: true, aceptaFovissste: true, m2Construccion: 90 }),
 ];
 
@@ -83,9 +83,9 @@ const ejecutar: EjecutorHerramienta = async (nombre, entrada) => {
       const recs = recomendarPropiedades(catalogo, {
         operacion: d.operacion as never, tipo: d.tipo_propiedad as never, zonaId: d.zona ? resolverZona(String(d.zona), zonas) : null,
         presupuestoMin: d.presupuesto_min as number | null, presupuestoMax: d.presupuesto_max as number | null,
-        recamarasMin: d.recamaras_min as number | null, formaPago: d.forma_pago as never,
+        recamarasMin: d.recamaras_min as number | null, formaPago: d.forma_pago as never, caracteristicas: d.caracteristicas as string[] | null,
       });
-      return { contenido: JSON.stringify(recs.map((r) => ({ id: r.propiedad.id, titulo: r.propiedad.titulo, precio: r.propiedad.precio, zona: r.propiedad.zonaNombre, recamaras: r.propiedad.recamaras, por_que: r.razones }))) };
+      return { contenido: JSON.stringify(recs.map((r) => ({ id: r.propiedad.id, titulo: r.propiedad.titulo, precio: r.propiedad.precio, zona: r.propiedad.zonaNombre, recamaras: r.propiedad.recamaras, resumen: r.propiedad.resumen, por_que: r.razones }))) };
     }
     case "ofrecer_horarios": {
       const opciones = elegirOpciones(libres(), { zonaHoraria: ZONA, fecha: d.fecha as string | null, franja: d.franja as never });
@@ -109,6 +109,11 @@ const ejecutar: EjecutorHerramienta = async (nombre, entrada) => {
       return { contenido: "Registrado. Dile que su asesor le confirma el horario en breve." };
     case "enviar_fotos_propiedad":
       return { contenido: "Se enviaron 3 fotos." };
+    case "detalle_propiedad": {
+      const prop = catalogo.find((x) => x.id === d.propiedad_id);
+      if (!prop) return { contenido: "Esa propiedad no existe en el catálogo.", esError: true };
+      return { contenido: JSON.stringify({ titulo: prop.titulo, resumen: prop.resumen, rasgos: prop.rasgos, no_confirmado: ["antigüedad", "costo de mantenimiento"] }) };
+    }
     case "escalar_a_asesor":
       console.log(`\x1b[33m  ⚑ Escalado a asesor: ${d.motivo} — ${d.resumen}\x1b[0m`);
       return { contenido: "Listo: un asesor tomará la conversación. Despídete." };
