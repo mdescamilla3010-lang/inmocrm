@@ -232,3 +232,9 @@ futuras se pueden revisar al llegar a esa fase.
 - **PDF → texto una sola vez**: Claude lee el PDF (bloque `document`) en segundo plano y guarda una transcripción ordenada de lo útil (precios, condiciones, reglas). El dueño la revisa y edita; lo que quede es lo que sabe el agente.
 - **Cómo la usa el agente**: va completa en el prompt de sistema (queda en la caché; sólo cambia cuando el dueño edita), en orden estable y con tope de 40,000 caracteres. Si no cabe todo, la pantalla avisa cuántas entradas quedaron fuera. Regla: si algo no está ni aquí ni en el catálogo, no lo inventa; ofrece confirmarlo con el asesor o escala con `pregunta_especializada`.
 - **Por qué en el prompt y no con búsqueda**: para bases chicas (lo normal en una inmobiliaria) es más confiable que el modelo vea todo que depender de que una búsqueda encuentre el fragmento correcto. Si una inmobiliaria la rebasa, el siguiente paso es una herramienta de búsqueda.
+
+### Decisiones técnicas de la fase 7 · Asistente de configuración inicial
+
+- **Primeros pasos calculados, no marcados**: `src/lib/primeros-pasos/pasos.ts` (puro, con pruebas) decide cada paso con conteos de la base: equipo (≥2 usuarios activos), zonas, instrucciones del agente, ≥3 propiedades con fotos, ≥3 entradas de la base de conocimientos, WhatsApp, ≥1 Google Calendar; opcionales: anuncios de Meta y leads de portales. Nada que guardar ni que se desincronice.
+- **Dónde aparece**: al crear la inmobiliaria se llega a `/primeros-pasos`; mientras falten pasos obligatorios, el dueño ve una franja con su avance y el siguiente paso en todo el panel. Los asesores no la ven.
+- **Soporte**: la página invita a escribir si se atoran; el acceso de soporte autorizado queda para un bloque posterior.
