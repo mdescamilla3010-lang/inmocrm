@@ -51,7 +51,10 @@ export async function invitarMiembro(_: EstadoFormulario, fd: FormData): Promise
 }
 
 export async function actualizarMiembro(_: EstadoFormulario, fd: FormData): Promise<EstadoFormulario> {
-  await requerirDueno();
+  const dueno = await requerirDueno();
+  // Soporte puede invitar al equipo durante la configuración, pero no cambiar
+  // roles ni desactivar a nadie: eso lo decide siempre el dueño.
+  if (dueno.esSoporte) return { error: "Soporte de Capta no puede cambiar roles ni desactivar miembros." };
   const r = esquemaMiembro.safeParse(objetoDeFormulario(fd));
   if (!r.success) return { error: "Datos no válidos." };
 

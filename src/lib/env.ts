@@ -33,6 +33,8 @@ const esquemaServidor = esquemaPublico.extend({
   GOOGLE_CLIENT_ID: opcional,
   GOOGLE_CLIENT_SECRET: opcional,
   CRON_SECRET: opcional,
+  // Buzón base para los usuarios de soporte (soporte+capta-xxxx@dominio). No es secreto.
+  SOPORTE_CORREO_BASE: opcional.refine((v) => v === undefined || z.email().safeParse(v).success, "Debe ser un correo"),
 });
 
 export type EnvPublico = z.infer<typeof esquemaPublico>;
@@ -86,6 +88,7 @@ export function envServidor(): EnvServidor {
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     CRON_SECRET: process.env.CRON_SECRET,
+    SOPORTE_CORREO_BASE: process.env.SOPORTE_CORREO_BASE,
   });
   if (!r.success) {
     throw new Error(`Variables de entorno inválidas (revisa .env.local): ${formatearError(r.error)}`);
