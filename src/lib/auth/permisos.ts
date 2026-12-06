@@ -28,6 +28,7 @@ export const PESTANAS_CONFIGURACION = [
   { href: "/configuracion/conocimiento", etiqueta: "Base de conocimientos" },
   { href: "/configuracion/agenda", etiqueta: "Agenda" },
   { href: "/configuracion/integraciones", etiqueta: "Integraciones" },
+  { href: "/configuracion/soporte", etiqueta: "Soporte" },
 ] as const;
 
 export function puedeAdministrarEquipo(rol: Rol): boolean {

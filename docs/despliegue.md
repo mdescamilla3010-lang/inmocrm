@@ -123,6 +123,21 @@ dominio verificado, página de inicio y **aviso de privacidad** públicos.
    → con `update seguimientos set programado_para = now()` se fuerza el
    recordatorio.
 
+### Equipo de soporte de Capta
+
+1. En Vercel agrega `SOPORTE_CORREO_BASE` (tipo Config, no es secreto) con el
+   buzón de soporte, por ejemplo tu correo. Redeploy.
+2. Cada persona de soporte crea su cuenta normal en `/registro` (o usa la que ya
+   tiene). Luego, en Supabase → SQL Editor:
+
+   ```sql
+   insert into public.equipo_soporte (auth_id, nombre)
+   select id, 'Nombre de la persona' from auth.users where email = 'correo@de-la-persona.mx';
+   ```
+
+3. Cuando un cliente da acceso en Configuración → Soporte, la persona abre
+   `/soporte` (de preferencia en una ventana de incógnito) y entra a la cuenta.
+
 ## Verificación continua
 
 El workflow `.github/workflows/ci.yml` corre en cada push: lint, typecheck,

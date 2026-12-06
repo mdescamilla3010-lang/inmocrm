@@ -12,6 +12,9 @@ export default function PaginaSinAcceso() {
         El dueño de tu inmobiliaria desactivó tu cuenta. Si crees que es un error, pídele que la vuelva a activar desde
         Equipo.
       </p>
+      <p className="mt-2 text-sm text-slate-600">
+        Si entraste como soporte de Capta, la autorización del cliente venció o la quitó.
+      </p>
       <form action={cerrarSesion} className="mt-6">
         <BotonEnviar variante="secundario" textoEnviando="Saliendo…" className="w-full">
           Cerrar sesión

@@ -37,6 +37,22 @@ export default async function LayoutPanel({ children }: LayoutProps<"/">) {
         </div>
       </aside>
       <main className="flex-1 px-4 py-6 md:px-8 md:py-8">
+        {usuario.esSoporte ? (
+          <div
+            role="status"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-oro/40 bg-oro/10 px-4 py-3 text-sm text-slate-800"
+          >
+            <span>
+              Estás dentro de <strong>{usuario.inmobiliaria.nombre}</strong> como soporte de Capta. Todo lo que hagas queda
+              registrado.
+            </span>
+            <form action={cerrarSesion}>
+              <button type="submit" className="font-semibold text-slate-900 underline underline-offset-2">
+                Salir de la cuenta
+              </button>
+            </form>
+          </div>
+        ) : null}
         {pasos && !pasos.completo && pasos.siguiente ? (
           <AvisoPrimerosPasos hechos={pasos.hechos} total={pasos.total} siguiente={pasos.siguiente.titulo} />
         ) : null}
